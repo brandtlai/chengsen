@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChengSen | kaumi.org</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1a1a1a;
+            --paper: #f8f5f0;
+            --accent: #c45d4a;
+            --muted: #6b6b6b;
+            --border: #e0dcd5;
+            --code-bg: #2d2d2d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Crimson Pro', 'Noto Serif SC', Georgia, serif;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.8;
+            font-size: 19px;
+            min-height: 100vh;
+        }
+
+        /* 背景纹理 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(196, 93, 74, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(107, 107, 107, 0.02) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 80px 24px 120px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 顶部装饰线 */
+        .header-decoration {
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            margin-bottom: 40px;
+            border-radius: 2px;
+        }
+
+        /* 网站标识 */
+        .site-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 60px;
+            padding: 6px 12px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+        }
+
+        .site-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* Markdown 内容样式 */
+        .content {
+            position: relative;
+        }
+
+        .content h1 {
+            font-size: 2.8em;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.4em;
+            color: var(--ink);
+            line-height: 1.2;
+        }
+
+        .content h2 {
+            font-size: 1.8em;
+            font-weight: 600;
+            margin-top: 2em;
+            margin-bottom: 0.6em;
+            color: var(--ink);
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .content h2::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.3em;
+            width: 4px;
+            height: 0.8em;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .content h3 {
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-top: 1.6em;
+            margin-bottom: 0.5em;
+        }
+
+        .content p {
+            margin-bottom: 1.4em;
+            text-align: justify;
+        }
+
+        .content a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s ease;
+        }
+
+        .content a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        .content ul, .content ol {
+            margin-bottom: 1.4em;
+            padding-left: 1.5em;
+        }
+
+        .content li {
+            margin-bottom: 0.5em;
+        }
+
+        .content blockquote {
+            margin: 2em 0;
+            padding: 1.2em 1.5em;
+            background: linear-gradient(135deg, rgba(196, 93, 74, 0.08), rgba(196, 93, 74, 0.03));
+            border-left: 3px solid var(--accent);
+            font-style: italic;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .content blockquote p:last-child {
+            margin-bottom: 0;
+        }
+
+        .content code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85em;
+            background: rgba(45, 45, 45, 0.08);
+            padding: 0.2em 0.5em;
+            border-radius: 4px;
+        }
+
+        .content pre {
+            margin: 1.8em 0;
+            padding: 1.5em;
+            background: var(--code-bg);
+            border-radius: 8px;
+            overflow-x: auto;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .content pre code {
+            background: none;
+            padding: 0;
+            color: #e0e0e0;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        .content hr {
+            border: none;
+            height: 1px;
+            background: var(--border);
+            margin: 3em 0;
+        }
+
+        .content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.8em 0;
+        }
+
+        .content th, .content td {
+            padding: 0.8em 1em;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .content th {
+            font-weight: 600;
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        .content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 1.5em 0;
+        }
+
+        /* 页脚 */
+        .footer {
+            margin-top: 80px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85em;
+            color: var(--muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-dot {
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            body {
+                font-size: 17px;
+            }
+
+            .container {
+                padding: 60px 20px 80px;
+            }
+
+            .content h1 {
+                font-size: 2.2em;
+            }
+
+            .content h2 {
+                font-size: 1.5em;
+            }
+
+            .footer {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+        }
+
+        /* 滚动条样式 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--paper);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-decoration"></div>
+        <div class="site-badge">kaumi.org</div>
+        
+        <article class="content">
+            {{ content | safe }}
+        </article>
+
+        <footer class="footer">
+            <div class="footer-left">
+                <span class="footer-dot"></span>
+                <span>chengsen</span>
+            </div>
+            <div>for jiayu</div>
+        </footer>
+    </div>
+</body>
+</html>
+
